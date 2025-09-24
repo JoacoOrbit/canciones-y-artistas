@@ -1,0 +1,58 @@
+package com.joaco_orbit.canciones_artistas.modelos;
+
+import java.util.Date;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import jakarta.validation.constraints.Size;
+
+@Entity
+@Table(name="canciones")
+public class Cancion {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Size(min=5, message = "Por favor proporcione el título de la canción.")
+    private String titulo;
+    @ManyToOne
+    @JoinColumn(name="id_autor")
+    private Artista artista;
+    @Size(min=3, message = "Por favor proporcione el álbum de la canción.")
+    private String album;
+    @Size(min=3, message = "Por favor proporcione el género de la cancion.")
+    private String genero;
+    @Size(min=3, message = "Por favor proporcione el idioma de la cancion.")
+    private String idioma;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "fecha_creacion")
+    private Date fechaCreacion;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "fecha_actualizacion")
+    private Date fechaActualizacion;
+
+    public Cancion(){}
+
+    @PrePersist
+    protected void onCreate(){
+        this.fechaCreacion = new Date();
+        this.fechaActualizacion = new Date();
+    }
+
+    @PreUpdate
+    protected void onUpdate(){
+        this.fechaActualizacion = new Date();
+    }
+    }
